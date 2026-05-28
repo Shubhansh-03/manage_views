@@ -23,7 +23,7 @@ pub async fn edit(to_do_item: web::Json<ToDoItem>) -> HttpResponse {
                     HttpResponse::BadRequest().json(format!("{} not accepted", status));
                 }
                 Ok(item) => {
-                    process_input(item, status, &state);
+                    process_input(item, "edit".into(), &state);
                 }
             }
             HttpResponse::Ok().json(return_state())
